@@ -5,6 +5,7 @@ from .constants import (
     COMMA, TAB, PIPE, COLON, QUOTE, NEWLINE, SPACE,
     DEFAULT_DELIMITER, DEFAULT_STRICT,
     EXPAND_PATHS_OFF, EXPAND_PATHS_SAFE,
+    DELIMITER_TAB, DELIMITER_PIPE, DELIMITER_COMMA,
     LEFT_BRACKET, RIGHT_BRACKET, LEFT_BRACE, RIGHT_BRACE
 )
 from .utils import unescape_string, parse_literal
@@ -60,8 +61,16 @@ class DecoderOptions:
         Args:
             strict: Validate structure strictly
             expand_paths: Path expansion mode ('off' | 'safe')
-            default_delimiter: Default delimiter for arrays
+            default_delimiter: Default delimiter for arrays (',' | 'tab' | 'pipe')
         """
+        # Normalize delimiter names to their character form
+        if default_delimiter == DELIMITER_TAB:
+            default_delimiter = TAB
+        elif default_delimiter == DELIMITER_PIPE:
+            default_delimiter = PIPE
+        elif default_delimiter == DELIMITER_COMMA:
+            default_delimiter = COMMA
+
         self.strict = strict
         self.expand_paths = expand_paths
         self.default_delimiter = default_delimiter
