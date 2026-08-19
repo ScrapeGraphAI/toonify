@@ -88,6 +88,23 @@ def test_decode_array_delimiters():
     assert decode('numbers: [1|2|3]') == {'numbers': [1, 2, 3]}
 
 
+def test_decode_delimiter_name_normalization():
+    """Test that delimiter names ('comma', 'tab', 'pipe') are normalized like the encoder does."""
+    toon = """products[2]{id,name,price}:
+  101,Laptop Pro,1299
+  102,Magic Mouse,79"""
+    expected = {
+        'products': [
+            {'id': 101, 'name': 'Laptop Pro', 'price': 1299},
+            {'id': 102, 'name': 'Magic Mouse', 'price': 79},
+        ]
+    }
+
+    # Named delimiter (as passed by the CLI) must behave like the character form
+    assert decode(toon, {'default_delimiter': 'comma'}) == expected
+    assert decode(toon, {'default_delimiter': ','}) == expected
+
+
 def test_decode_tabular_array():
     """Test decoding of tabular arrays."""
     toon = """users[2]{id,name,role}:
